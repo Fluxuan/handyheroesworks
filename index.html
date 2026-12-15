@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Handy Heroes · handyman services UK</title>
+  <!-- favicon & logo (drop logo.png in root) -->
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f9fafc;
+      color: #1a2b3c;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* smooth, clean, modern — dec 2026 vibe */
+    .wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    /* header with logo */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #1e293b;
+      transition: opacity 0.2s;
+    }
+
+    .logo-link:hover {
+      opacity: 0.8;
+    }
+
+    .logo-img {
+      height: 48px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0f2b3d, #2c4b66);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+
+    /* navigation / hero */
+    .hero {
+      margin: 2rem 0 3rem;
+    }
+
+    .hero-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.05), 0 8px 16px -6px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      border: 1px solid #eef2f6;
+      transition: box-shadow 0.2s;
+    }
+
+    @media (min-width: 768px) {
+      .hero-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 3rem 2.5rem;
+      }
+    }
+
+    .hero-content {
+      flex: 1;
+      text-align: left;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #eaf2fa;
+      color: #1e4a6b;
+      padding: 0.3rem 1rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #0b1f2d;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 span {
+      background: linear-gradient(145deg, #0f3b5a, #245b7c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #2e4053;
+      max-width: 38rem;
+      margin-bottom: 1.8rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-email {
+      background: #0f2b3d;
+      color: white;
+      border: none;
+      padding: 1rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 12px 20px -10px rgba(15, 43, 61, 0.3);
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+
+    .btn-email:hover {
+      background: #1e4058;
+      transform: translateY(-2px);
+      box-shadow: 0 18px 28px -12px rgba(15, 43, 61, 0.4);
+    }
+
+    .btn-email:active {
+      transform: translateY(2px);
+      box-shadow: 0 8px 12px -6px rgba(15, 43, 61, 0.3);
+    }
+
+    .btn-email svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero-illustration {
+      flex: 0 0 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .icon-hammer {
+      width: 100%;
+      max-width: 180px;
+      height: auto;
+      opacity: 0.9;
+    }
+
+    /* service cards */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 2rem 0 1.5rem;
+      color: #0b1f2d;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title span {
+      background: #d9e6f2;
+      width: 6px;
+      height: 40px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+    }
+
+    .service-item {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e9eef3;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    .service-item:hover {
+      transform: translateY(-5px);
+      border-color: #bdd3e6;
+      box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15);
+    }
+
+    .service-icon {
+      font-size: 2.4rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .service-item p {
+      font-size: 1rem;
+      color: #1e2f40;
+      font-weight: 500;
+    }
+
+    /* why us / trust */
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      background: #e5f0f9;
+      border-radius: 2rem;
+      padding: 2rem 2rem;
+      margin: 2rem 0 3rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-weight: 500;
+      color: #0b2b3f;
+      font-size: 1.1rem;
+    }
+
+    .trust-item .check {
+      font-size: 1.8rem;
+      line-height: 1;
+    }
+
+    /* footer / contact button repeated */
+    .footer {
+      margin-top: auto;
+      background: #0b1f2d;
+      color: #d1dfeb;
+      border-radius: 3rem 3rem 0 0;
+      padding: 2.5rem 1.5rem 2rem;
+      text-align: center;
+    }
+
+    .footer .wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .footer-email-btn {
+      background: white;
+      color: #0b1f2d;
+      border: none;
+      padding: 0.9rem 2.8rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      transition: 0.2s;
+      box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.4);
+      cursor: pointer;
+    }
+
+    .footer-email-btn:hover {
+      background: #f0f6fe;
+      transform: scale(1.02);
+    }
+
+    .footer-email-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: #0b1f2d;
+      stroke-width: 2;
+    }
+
+    .footer-note {
+      font-size: 0.95rem;
+      opacity: 0.7;
+      max-width: 400px;
+    }
+
+    .footer-phone {
+      font-weight: 500;
+      color: #9ab8d4;
+      font-size: 0.95rem;
+    }
+
+    /* mobile tweaks */
+    @media (max-width: 600px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-card {
+        padding: 1.8rem 1.5rem;
+      }
+
+      .hero-illustration {
+        display: none; /* keep clean on small mobiles */
+      }
+
+      .logo-text {
+        font-size: 1.3rem;
+      }
+
+      .btn-email {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .trust-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+    }
+
+    @media (min-width: 601px) and (max-width: 768px) {
+      .hero-illustration {
+        flex: 0 0 140px;
+      }
+    }
+
+    /* clean, fresh, slightly playful */
+    .slang-note {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #4d6275;
+      margin-top: 0.8rem;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- HEADER: logo + name -->
+    <header class="header">
+      <a href="#" class="logo-link">
+        <img src="logo.png" alt="Handy Heroes logo" class="logo-img">
+        <span class="logo-text">Handy Heroes</span>
+      </a>
+      <!-- no clutter, just clean -->
+    </header>
+
+    <!-- HERO section -->
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="hero-badge">⚡ UK's go-to fixers</div>
+          <h1>
+            <span>Handy Heroes</span> —<br>
+            we sort it, no drama.
+          </h1>
+          <p>
+            Leaky tap? Wonky shelf? Flat-pack meltdown? 
+            We’re the local heroes who get stuck in. 
+            Proper tidy work, no messin’ about.
+          </p>
+          <div class="hero-cta">
+            <!-- mailto button — opens email app on mobile -->
+            <a href="mailto:hello@handyheroesworks.uk?subject=Need%20a%20handy%20hero&body=Hi%20Handy%20Heroes%2C%20I%20need%20a%20hand%20with..." 
+               class="btn-email"
+               aria-label="Email Handy Heroes">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M3 8L12 16L21 8" />
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+              </svg>
+              Ping us – get a quote
+            </a>
+          </div>
+          <div class="slang-note">(tap the button – fires up your email app)</div>
+        </div>
+        <div class="hero-illustration">
+          <!-- simple hammer/wrench icon (clean illustration) -->
+          <svg class="icon-hammer" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M70 24L52 42M30 70L42 58M40 60L26 46M78 38L64 24" stroke="#2C4B66" stroke-width="5" stroke-linecap="round"/>
+            <path d="M46 34L66 54L78 42L58 22L46 34Z" fill="#C0D4E6" stroke="#0F2B3D" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M28 64L48 84L60 72L40 52L28 64Z" fill="#A9C1D9" stroke="#0F2B3D" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="50" cy="50" r="30" stroke="#B0C8DD" stroke-width="2" stroke-dasharray="6 6" opacity="0.6"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES (simple, friendly) -->
+    <h2 class="section-title"><span></span> What we smash out</h2>
+    <div class="services-grid">
+      <div class="service-item">
+        <span class="service-icon">🔧</span>
+        <p>Plumbing fixes</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">🪚</span>
+        <p>Carpentry & shelves</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">🔨</span>
+        <p>Flat‑pack & assembly</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">🎨</span>
+        <p>Painting & patching</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">🚪</span>
+        <p>Door & lock fettling</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">🛠️</span>
+        <p>Odd jobs & repairs</p>
+      </div>
+    </div>
+
+    <!-- trust / vibe -->
+    <div class="trust-row">
+      <div class="trust-item">
+        <span class="check">✅</span> No call‑out fee
+      </div>
+      <div class="trust-item">
+        <span class="check">✅</span> Fully insured
+      </div>
+      <div class="trust-item">
+        <span class="check">✅</span> Same‑day quotes
+      </div>
+      <div class="trust-item">
+        <span class="check">✅</span> Proper local heroes
+      </div>
+    </div>
+    <div class="slang-note" style="margin-bottom: 2rem;">— and yeah, we clean up after ourselves. 🤝</div>
+  </div> <!-- /.wrapper -->
+
+  <!-- FOOTER with big email button (mailto) and repeated logo-->
+  <footer class="footer">
+    <div class="wrapper">
+      <!-- another mailto button – same behaviour, opens email app -->
+      <a href="mailto:hello@handyheroesworks.uk?subject=Handy%20Heroes%20job&body=Alright%20heroes%2C%20need%20a%20hand..." 
+         class="footer-email-btn">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor">
+          <path d="M3 8L12 16L21 8" stroke="currentColor" stroke-width="2"/>
+          <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        Drop us an email
+      </a>
+      <p class="footer-note">
+        Got a job? Tap that button – it’ll ping open your email app. We’ll get back sharpish.
+      </p>
+      <div class="footer-phone">📬 hello@handyheroesworks.uk</div>
+      <div style="font-size: 0.85rem; opacity: 0.5; margin-top: 1rem;">
+        © 2026 Handy Heroes · handyheroesworks.uk
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
