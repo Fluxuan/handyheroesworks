@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Handy Heroes · handyman services UK</title>
   <!-- favicon & logo (drop logo.png in root) -->
-  <link rel="icon" type="image/png" href="./logo.png">
-  <link rel="apple-touch-icon" href="./logo.png">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
   <style>
     * {
       margin: 0;
@@ -270,6 +270,108 @@
       font-weight: 500;
     }
 
+    /* PROPERTY INSPECTIONS CTA card */
+    .inspection-card {
+      background: linear-gradient(145deg, #0f2b3d 0%, #1d415c 100%);
+      color: white;
+      border-radius: 2rem;
+      padding: 2.5rem 2rem;
+      margin: 0 0 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1.2rem;
+      box-shadow: 0 25px 40px -18px rgba(15, 43, 61, 0.45);
+      border: 1px solid #2c587a;
+    }
+
+    .inspection-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      color: #e3f0fb;
+      padding: 0.3rem 1.1rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+
+    .inspection-card h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      max-width: 22ch;
+      margin: 0 auto;
+    }
+
+    .inspection-card h2 em {
+      font-style: normal;
+      color: #9ed0f5;
+    }
+
+    .inspection-card p {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      max-width: 46rem;
+      color: #d3e4f2;
+      margin: 0 auto;
+    }
+
+    .inspection-card p strong {
+      color: white;
+      font-weight: 600;
+    }
+
+    .btn-inspection {
+      background: white;
+      color: #0f2b3d;
+      border: none;
+      padding: 1rem 2.4rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 14px 24px -10px rgba(0, 0, 0, 0.4);
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      margin-top: 0.4rem;
+    }
+
+    .btn-inspection:hover {
+      background: #eef6fe;
+      transform: translateY(-2px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-inspection:active {
+      transform: translateY(2px);
+    }
+
+    .btn-inspection svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .inspection-note {
+      font-size: 0.9rem;
+      color: #a9c4dc;
+      font-style: italic;
+    }
+
     /* why us / trust */
     .trust-row {
       display: flex;
@@ -460,6 +562,23 @@
         justify-content: center;
       }
 
+      .inspection-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .inspection-card h2 {
+        font-size: 1.8rem;
+      }
+
+      .inspection-card p {
+        font-size: 1.05rem;
+      }
+
+      .btn-inspection {
+        width: 100%;
+        justify-content: center;
+      }
+
       .trust-row {
         flex-direction: column;
         align-items: flex-start;
@@ -504,16 +623,16 @@
         <div class="hero-content">
           <div class="hero-badge">⚡ UK's go-to fixers</div>
           <h1>
-            <span>Handy Heroes</span><br>
+            <span>Handy Heroes</span> —<br>
             we sort it, no drama.
           </h1>
           <p>
-            Leaky tap? Wonky shelf? Flat-pack meltdown?<br>
-            We’re the local heroes who get stuck in.<br>
+            Leaky tap? Wonky shelf? Flat-pack meltdown? 
+            We’re the local heroes who get stuck in. 
             Proper tidy work, no messin’ about.
           </p>
           <div class="hero-cta">
-            <!-- mailto button - opens email app on mobile -->
+            <!-- mailto button — opens email app on mobile -->
             <a href="mailto:hello@handyheroesworks.uk?subject=Need%20a%20handy%20hero&body=Hi%20Handy%20Heroes%2C%20I%20need%20a%20hand%20with..." 
                class="btn-email"
                aria-label="Email Handy Heroes">
@@ -597,6 +716,28 @@
         <p>Odd jobs & repairs</p>
       </div>
     </div>
+
+    <!-- PROPERTY INSPECTIONS CTA — sell or buy, know what's wrong -->
+    <section class="inspection-card">
+      <div class="inspection-badge">🏠 Buying or selling?</div>
+      <h2>Get to know what's <em>actually</em> wrong before you commit.</h2>
+      <p>
+        <strong>Property inspections</strong> — whether you're selling or buying, 
+        we'll give you the honest lowdown on what needs fixing. 
+        Then we'll quote you for the repairs, so you've got real numbers 
+        to take into your home negotiations. No guesswork, no surprises.
+      </p>
+      <a href="mailto:hello@handyheroesworks.uk?subject=Property%20inspection%20quote&body=Hi%20Handy%20Heroes%2C%20I%27d%20like%20a%20property%20inspection%20quote..." 
+         class="btn-inspection"
+         aria-label="Email Handy Heroes about a property inspection">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 8L12 16L21 8" />
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+        </svg>
+        Get an inspection quote
+      </a>
+      <div class="inspection-note">(tap the button – fires up your email app)</div>
+    </section>
 
     <!-- trust / vibe -->
     <div class="trust-row">
